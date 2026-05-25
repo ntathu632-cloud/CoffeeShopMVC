@@ -18,6 +18,7 @@ namespace CoffeeShopMVC.Controllers
             var items = shoppingCartRepository.GetAllShoppingCartItems();
             shoppingCartRepository.ShoppingCartItems = items;
             ViewBag.TotalCart = shoppingCartRepository.GetShoppingCartTotal();
+            HttpContext.Session.SetInt32("CartCount", items.Count());
             return View(items);
         }
         public RedirectToActionResult AddToShoppingCart(int pId)

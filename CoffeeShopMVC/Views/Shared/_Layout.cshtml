@@ -65,9 +65,11 @@
                             <a class="nav-link link text-black show display-4"
                                asp-controller="ShoppingCart"
                                asp-action="Index">
-                                <span class="mobi-mbri mobi-mbri-shopping-bag mbr-iconfont mbr-iconfont-btn">
-                                    <small>(@cartCount)</small>
-                                </span>
+
+                                <span class="mobi-mbri mobi-mbri-shopping-bag mbr-iconfont"></span>
+
+                                <small>(@(HttpContextAccessor?.HttpContext?.Session.GetInt32("CartCount") ?? 0))</small>
+
                             </a>
                         </li>
                     </ul>
