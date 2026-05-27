@@ -18,7 +18,7 @@ namespace CoffeeShopMVC.Controllers
             var items = shoppingCartRepository.GetAllShoppingCartItems();
             shoppingCartRepository.ShoppingCartItems = items;
             ViewBag.TotalCart = shoppingCartRepository.GetShoppingCartTotal();
-            HttpContext.Session.SetInt32("CartCount", items.Count());
+            HttpContext.Session.SetInt32("CartCount", items.Sum(x => x.Qty));
             return View(items);
         }
         public RedirectToActionResult AddToShoppingCart(int pId)
@@ -28,7 +28,7 @@ namespace CoffeeShopMVC.Controllers
             if (product != null)
             {
                 shoppingCartRepository.AddToCart(product);
-                int cartCount = shoppingCartRepository.GetAllShoppingCartItems().Count();
+                int cartCount = shoppingCartRepository.GetAllShoppingCartItems().Sum(x => x.Qty);
                 HttpContext.Session.SetInt32("CartCount", cartCount);
             }
             return RedirectToAction("Index");
@@ -40,7 +40,7 @@ namespace CoffeeShopMVC.Controllers
             if (product != null)
             {
                 shoppingCartRepository.RemoveFromCart(product);
-                int cartCount = shoppingCartRepository.GetAllShoppingCartItems().Count();
+                int cartCount = shoppingCartRepository.GetAllShoppingCartItems().Sum(x => x.Qty);
                 HttpContext.Session.SetInt32("CartCount", cartCount);
             }
             return RedirectToAction("Index");

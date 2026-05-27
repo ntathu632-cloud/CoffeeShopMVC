@@ -9,15 +9,21 @@ namespace CoffeeShopMVC.Controllers
     {
         private readonly ILogger<HomeController> _logger;
         private IProductRepository productRepository;
-
-        public HomeController(ILogger<HomeController> logger, IProductRepository productRepository)
+        private IShoppingCartRepository shoppingCartRepository;
+        public HomeController(ILogger<HomeController> logger,
+        IProductRepository productRepository,
+        IShoppingCartRepository shoppingCartRepository)
         {
             _logger = logger;
             this.productRepository = productRepository;
+            this.shoppingCartRepository = shoppingCartRepository;
         }
 
         public IActionResult Index()
         {
+            var items = shoppingCartRepository.GetAllShoppingCartItems();
+            HttpContext.Session.SetInt32("CartCount", items.Sum(x => x.Qty));
+
             return View(productRepository.GetTrendingProducts());
         }
 

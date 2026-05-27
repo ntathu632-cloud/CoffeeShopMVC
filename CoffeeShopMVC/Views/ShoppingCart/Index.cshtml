@@ -83,8 +83,8 @@
                                             <h5>@(Model.Sum(x => x.Product.Price * x.Qty).ToString("C", nfi))</h5>
                                         </div>
 
-                                        <a>
-                                            <button type="button"
+                                        <a asp-controller="Orders" asp-action="Checkout">
+                                            <button type="submit"
                                                     class="btn btn-primary w-100 text-center"
                                                     data-mdb-ripple-color="dark">
                                                 Proceed
