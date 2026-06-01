@@ -1,0 +1,52 @@
+﻿@model List<CoffeeShopMVC.Models.Order>
+
+<section class="content2 cid-tsEQSCqggh">
+    <div class="container">
+        <h2>List your orders</h2>
+
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Stt</th>
+                    <th>Time order</th>
+                    <th>Detail</th>
+                    <th>Shipping Address</th>
+                    <th>Total</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @{
+                    var stt = 1;
+                }
+
+                @foreach (var order in Model)
+                {
+                    <tr>
+                        <td>@stt</td>
+                        <td>@order.OrderPlaced</td>
+                        <td>
+                            @foreach (var detail in order.OrderDetails)
+                            {
+                                <div class="d-flex align-items-center mb-2">
+                                    <img src="@detail.Product.ImageUrl"
+                                         style="width: 90px; height: 60px; object-fit: cover; margin-right: 10px;" />
+
+                                    <span>
+                                        @detail.Quantity x @detail.Product.Name x @detail.Price
+                                    </span>
+                                </div>
+                            }
+                        </td>
+                        <td>@order.Address</td>
+                        <td>@order.OrderTotal</td>
+                        <td>Success</td>
+                    </tr>
+
+                    stt++;
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

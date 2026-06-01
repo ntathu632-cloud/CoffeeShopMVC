@@ -3,5 +3,7 @@
     public interface IOrderRepository
     {
         void PlaceOrder(Order order);
+
+        List<Order> GetOrdersByUserId(string userId);
     }
 }

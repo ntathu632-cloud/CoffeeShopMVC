@@ -1,9 +1,13 @@
 ﻿using CoffeeShopMVC.Models;
 using CoffeeShopMVC.Models.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeShopMVC.Controllers
 {
+    [Authorize]
     public class OrdersController : Controller
     {
         private IOrderRepository orderRepository;
@@ -20,10 +24,11 @@ namespace CoffeeShopMVC.Controllers
         {
             return View();
         }
-
         [HttpPost]
         public IActionResult Checkout(Order order)
         {
+            order.UserId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
             orderRepository.PlaceOrder(order);
 
             shoppingCartRepository.ClearCart();
@@ -36,6 +41,15 @@ namespace CoffeeShopMVC.Controllers
         public IActionResult CheckoutComplete()
         {
             return View();
+        }
+
+        public IActionResult ListOrders()
+        {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+            var orders = orderRepository.GetOrdersByUserId(userId);
+
+            return View(orders);
         }
     }
 }

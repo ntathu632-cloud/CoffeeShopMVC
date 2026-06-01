@@ -1,5 +1,6 @@
 ﻿using CoffeeShopMVC.Data;
 using CoffeeShopMVC.Models.Interfaces;
+using Microsoft.EntityFrameworkCore;
 
 namespace CoffeeShopMVC.Models.Services
 {
@@ -40,6 +41,15 @@ namespace CoffeeShopMVC.Models.Services
 
             dbContext.Orders.Add(order);
             dbContext.SaveChanges();
+        }
+        public List<Order> GetOrdersByUserId(string userId)
+        {
+            return dbContext.Orders
+                .Include(o => o.OrderDetails)
+                .ThenInclude(od => od.Product)
+                .Where(o => o.UserId == userId)
+                .OrderByDescending(o => o.OrderPlaced)
+                .ToList();
         }
     }
 }

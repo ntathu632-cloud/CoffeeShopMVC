@@ -59,8 +59,14 @@
                         </li>
 
                         <li class="nav-item">
-                            <a class="nav-link link text-black show display-4" asp-controller="Home" asp-action="Contact">Contact</a>
+                            <a class="nav-link link text-black show display-4"
+                               asp-controller="Home"
+                               asp-action="Contact">
+                                Contact
+                            </a>
                         </li>
+
+                        <partial name="_LoginPartial" />
                         <li class="nav-item">
                             <a class="nav-link link text-black show display-4"
                                asp-controller="ShoppingCart"
@@ -68,7 +74,7 @@
 
                                 <span class="mobi-mbri mobi-mbri-shopping-bag mbr-iconfont"></span>
 
-                                <small>(@(HttpContextAccessor?.HttpContext?.Session.GetInt32("CartCount") ?? 0))</small>
+                                <small>(@cartCount)</small>
 
                             </a>
                         </li>
